@@ -1,5 +1,5 @@
-import * as nodemailer from 'nodemailer';
 import { Logger } from '@nestjs/common';
+import * as nodemailer from 'nodemailer';
 
 export class MailUtil {
   private static readonly logger = new Logger(MailUtil.name);
@@ -7,7 +7,7 @@ export class MailUtil {
   static async sendPasswordResetEmail(email: string, code: string) {
     const host = process.env.MAIL_HOST || 'localhost';
     const port = parseInt(process.env.MAIL_PORT || '1025', 10);
-    const from = process.env.MAIL_FROM || 'forum@example.com';
+    const from = process.env.MAIL_FROM;
 
     const transporter = nodemailer.createTransport({
       host,
