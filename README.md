@@ -1,10 +1,16 @@
 # tutorial-deploy
 yarn
+
 nano .env
+
 yarn migration:run
+
 yarn build
+
 pm2 start dist/main.js --name backend-tutorial
+
 /etc/nginx/sites-available
+
 nano backend-tutorial
 
 ```
