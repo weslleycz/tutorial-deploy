@@ -1,6 +1,7 @@
 import { Button, Card, Form, Input, Steps, Typography } from 'antd'
 import { useForgotPasswordFlow } from '../hooks/useForgotPasswordFlow'
 import { AuthLink } from '../../../components/AuthLink'
+import logo from '../../../assets/logo.png'
 import '../Auth.css'
 
 export function ForgotPasswordComponent() {
@@ -23,7 +24,7 @@ export function ForgotPasswordComponent() {
         styles={{ body: { padding: '40px 32px' } }}
       >
         <div className="auth-logo-header">
-          <img src="/src/assets/logo.png" alt="IF Logo" className="auth-logo-image" />
+          <img src={logo} alt="IF Logo" className="auth-logo-image" />
           <Typography.Title level={3} style={{ margin: 0, fontWeight: 700 }}>
             Recuperar Conta
           </Typography.Title>

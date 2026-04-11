@@ -1,6 +1,7 @@
 import { Button, Card, Divider, Form, Input, Typography } from 'antd'
 import { useLogin } from '../../../hooks'
 import { AuthLink } from '../../../components/AuthLink'
+import logo from '../../../assets/logo.png'
 import '../Auth.css'
 import type { LoginFormValues } from '../schemas/auth.schema'
 
@@ -14,7 +15,7 @@ export function LoginComponent() {
         styles={{ body: { padding: '40px 32px' } }}
       >
         <div className="auth-logo-header">
-          <img src="/src/assets/logo.png" alt="IF Logo" className="auth-logo-image" />
+          <img src={logo} alt="IF Logo" className="auth-logo-image" />
           <Typography.Title level={3} style={{ margin: 0, fontWeight: 700 }}>
             Bem-vindo de volta
           </Typography.Title>
