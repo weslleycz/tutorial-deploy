@@ -1,0 +1,93 @@
+.post-card {
+  padding: 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: #ffffff;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  gap: 16px;
+}
+
+.post-card-clickable {
+  cursor: pointer;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.post-card-clickable:hover {
+  background-color: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.post-avatar-container {
+  flex-shrink: 0;
+}
+
+.post-content-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.post-author-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.post-title {
+  margin: 4px 0 !important;
+  font-weight: 700 !important;
+}
+
+.post-title-feed {
+  font-size: 16px !important;
+}
+
+.post-title-single {
+  font-size: 20px !important;
+}
+
+.post-body {
+  margin-top: 8px;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 48px;
+  margin-top: 24px;
+}
+
+.post-action-btn {
+  color: #536471;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  transition: all 0.2s ease;
+}
+
+.post-action-btn:hover svg {
+  transform: scale(1.1);
+}
+
+.comment-btn:hover {
+  background: rgba(29, 155, 240, 0.1) !important;
+  color: #1d9bf0 !important;
+}
+
+.like-btn:hover {
+  background: rgba(50, 160, 65, 0.1) !important;
+  color: #32A041 !important;
+}
+
+.like-btn-active {
+  color: #32A041 !important;
+}

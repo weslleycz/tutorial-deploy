@@ -3,6 +3,7 @@ import { SwaggerModule } from '@nestjs/swagger';
 import { json, urlencoded } from 'express';
 import { AppModule } from './app.module';
 import { getSwaggerEntities, swaggerConfig, corsOptions } from './common';
+import { writeFileSync } from 'node:fs';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -16,6 +17,8 @@ async function bootstrap() {
   });
 
   SwaggerModule.setup('/doc', app, document);
+
+  writeFileSync('./swagger-spec.json', JSON.stringify(document, null, 2));
 
   await app.listen(process.env.PORT ?? 3000);
 }

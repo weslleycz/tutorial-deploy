@@ -1,16 +1,15 @@
-import { Body, Controller, Post, HttpCode, HttpStatus } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import {
-  LoginDto,
-  RegisterDto,
   AuthResponseDto,
-  RefreshDto,
   ForgotPasswordDto,
-  ResetPasswordDto,
-  ValidateCodeDto,
+  LoginDto,
   MessageResponseDto,
-  TestEmailDto,
+  RefreshDto,
+  RegisterDto,
+  ResetPasswordDto,
+  ValidateCodeDto
 } from './dto';
 
 @ApiTags('auth')
@@ -110,18 +109,6 @@ export class AuthController {
   })
   async resetPassword(@Body() resetPasswordDto: ResetPasswordDto) {
     return this.authService.resetPassword(resetPasswordDto);
-  }
-
-  @Post('test-email')
-  @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Testar envio de e-mail' })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'E-mail de teste enviado com sucesso.',
-    type: MessageResponseDto,
-  })
-  async testEmail(@Body() testEmailDto: TestEmailDto) {
-    return this.authService.testEmail(testEmailDto);
   }
 }
 

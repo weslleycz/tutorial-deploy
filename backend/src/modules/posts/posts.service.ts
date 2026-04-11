@@ -27,7 +27,7 @@ export class PostsService {
 
   async findAll(): Promise<PostResponseDto[]> {
     const posts = await this.postsRepository.find({
-      relations: ['author'],
+      relations: ['author', 'likedBy'],
       order: { createdAt: 'DESC' },
     });
     return posts.map((post) => this.mapPostToResponse(post));
@@ -36,7 +36,7 @@ export class PostsService {
   async findOne(id: string): Promise<PostResponseDto> {
     const post = await this.postsRepository.findOne({
       where: { id },
-      relations: ['author'],
+      relations: ['author', 'likedBy'],
     });
 
     if (!post) {
@@ -70,7 +70,7 @@ export class PostsService {
     
     const updatedPost = await this.postsRepository.findOne({
       where: { id },
-      relations: ['author'],
+      relations: ['author', 'likedBy'],
     });
     
     return this.mapPostToResponse(updatedPost!);
@@ -95,6 +95,46 @@ export class PostsService {
     await this.postsRepository.remove(post);
   }
 
+  async toggleLike(id: string, user: User): Promise<PostResponseDto> {
+    const post = await this.postsRepository.findOne({
+      where: { id },
+      relations: ['author', 'likedBy'],
+    });
+
+    if (!post) {
+      throw new NotFoundException('Postagem não encontrada.');
+    }
+
+    if (!post.likedBy) {
+      post.likedBy = [];
+    }
+
+    const likeIndex = post.likedBy.findIndex((u) => u.id === user.id);
+    if (likeIndex > -1) {
+      await this.postsRepository
+        .createQueryBuilder()
+        .relation(Post, 'likedBy')
+        .of(post.id)
+        .remove(user.id);
+      post.likedBy.splice(likeIndex, 1);
+    } else {
+
+      try {
+        await this.postsRepository
+          .createQueryBuilder()
+          .relation(Post, 'likedBy')
+          .of(post.id)
+          .add(user.id);
+        post.likedBy.push(user);
+      } catch (error) {
+        console.log(error);
+
+      }
+    }
+
+    return this.mapPostToResponse(post);
+  }
+
   private mapPostToResponse(post: Post): PostResponseDto {
     return {
       id: post.id,
@@ -102,6 +142,8 @@ export class PostsService {
       content: post.content,
       createdAt: post.createdAt,
       updatedAt: post.updatedAt,
+      likesCount: post.likedBy?.length || 0,
+      likedByIds: post.likedBy?.map(u => u.id) || [],
       author: {
         id: post.author.id,
         name: post.author.name,

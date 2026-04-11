@@ -76,4 +76,14 @@ export class PostsController {
   async remove(@Param('id') id: string, @Request() req: RequestWithUser) {
     return this.postsService.remove(id, req.user.id);
   }
+
+  @Post(':id/like')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Curtir/Descurtir uma postagem' })
+  @ApiResponse({ status: HttpStatus.OK, type: PostResponseDto })
+  async toggleLike(@Param('id') id: string, @Request() req: RequestWithUser) {
+    return this.postsService.toggleLike(id, req.user);
+  }
 }

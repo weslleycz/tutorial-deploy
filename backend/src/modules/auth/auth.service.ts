@@ -14,11 +14,10 @@ import {
   AuthResponseDto,
   ForgotPasswordDto,
   LoginDto,
+  MessageResponseDto,
   RegisterDto,
   ResetPasswordDto,
-  ValidateCodeDto,
-  MessageResponseDto,
-  TestEmailDto,
+  ValidateCodeDto
 } from './dto';
 import { JwtPayload } from './types/jwt-payload';
 
@@ -100,18 +99,19 @@ export class AuthService {
     const { email } = forgotPasswordDto;
     const user = await this.userRepository.findByEmail(email);
 
+
     if (!user) {
-      throw new BadRequestException('E-mail não encontrado.');
+      return { message: 'Se este e-mail estiver cadastrado, você receberá um código em breve.' };
     }
 
     const code = Math.floor(100000 + Math.random() * 900000).toString();
-    const expiresAt = new Date(Date.now() + 600000); // 10 minutes
+    const expiresAt = new Date(Date.now() + 600000);
 
     this.resetCodes.set(email, { code, expiresAt });
 
     await MailUtil.sendPasswordResetEmail(email, code);
 
-    return { message: 'Código de redefinição enviado com sucesso.' };
+    return { message: 'Se este e-mail estiver cadastrado, você receberá um código em breve.' };
   }
 
   async validateCode(validateCodeDto: ValidateCodeDto): Promise<MessageResponseDto> {
@@ -153,16 +153,9 @@ export class AuthService {
     user.password = await PasswordUtil.hash(password);
     await this.userRepository.save(user);
 
-    // Delete the used reset code from memory
     this.resetCodes.delete(email);
 
     return { message: 'Senha redefinida com sucesso.' };
-  }
-
-  async testEmail(testEmailDto: TestEmailDto): Promise<MessageResponseDto> {
-    const { email } = testEmailDto;
-    await MailUtil.sendTestEmail(email);
-    return { message: `E-mail de teste enviado para ${email}.` };
   }
 
   private async generateAuthResponse(user: User): Promise<AuthResponseDto> {

@@ -12,6 +12,7 @@ export class PostsRepository extends Repository<Post> {
     return this.find({
       where: { author: { id: authorId } },
       relations: ['author'],
+      order: { createdAt: 'DESC' },
     });
   }
 }

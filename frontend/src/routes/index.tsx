@@ -1,14 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Button } from "antd";
+import { FeedComponent } from '../features/Feed'
 
 export const Route = createFileRoute('/')({
-  component: Index,
+  component: FeedComponent,
 })
-
-function Index() {
-  return (
-    <>
-      <Button type="primary">Primary Button</Button>
-    </>
-  )
-}

@@ -19,4 +19,10 @@ export class PostResponseDto {
 
   @ApiProperty()
   updatedAt: Date;
+
+  @ApiProperty()
+  likesCount?: number;
+
+  @ApiProperty()
+  likedByIds?: string[];
 }

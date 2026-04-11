@@ -4,6 +4,8 @@ import {
   CreateDateColumn,
   Entity,
   ManyToOne,
+  ManyToMany,
+  JoinTable,
   OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
@@ -40,4 +42,9 @@ export class Post {
   @ApiProperty({ description: 'Data de atualização' })
   @UpdateDateColumn()
   updatedAt: Date;
+
+  @ApiProperty({ type: () => [User], description: 'Usuários que curtiram a postagem' })
+  @ManyToMany(() => User)
+  @JoinTable()
+  likedBy: User[];
 }
