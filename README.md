@@ -50,11 +50,17 @@ certbot --nginx
 
 
 yarn
+
 nano .env
+
 yarn build
+
 pwd
+
 /etc/nginx/sites-available
+
 nano frontend-tutorial
+
 ```
 server {
     listen 80;
