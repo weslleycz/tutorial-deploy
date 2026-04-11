@@ -1,0 +1,23 @@
+server {
+    listen 80;
+    
+    # Substitua pelo domínio
+    server_name seu-dominio.com;
+
+    location / {
+        # Porta onde a aplicação estará rodando
+        proxy_pass http://187.77.224.47:3000; 
+        
+        # Headers essenciais para o Node.js entender a requisição
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Cache bypass para garantir que o conteúdo não fique "preso"
+        proxy_cache_bypass $http_upgrade;
+    }
+}

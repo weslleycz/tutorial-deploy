@@ -1,0 +1,32 @@
+# --- Dependências ---
+node_modules/
+**/node_modules/
+
+# --- Build e Saída ---
+dist/
+**/dist/
+build/
+.next/
+out/
+
+# --- Banco de Dados Local ---
+*.sqlite
+*.sqlite-journal
+
+# --- Segurança (Variáveis de Ambiente) ---
+.env
+.env.*
+!.env.example
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Sistema e Editores ---
+.DS_Store
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
